@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.keralabusdriving.mogral",
+      "sha256_cert_fingerprints": [
+        "3B:E1:43:96:1B:A7:F5:F0:A6:02:23:F2:97:AD:E8:9D:7A:00:D6:00:40:24:F5:76:E7:83:90:1E:D3:DE:02:51"
+      ]
+    }
+  }
+]
