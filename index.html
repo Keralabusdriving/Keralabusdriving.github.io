@@ -135,7 +135,7 @@ function loft(p,secs,paint){const N=128,pos=[],ix=[],pts=[],c=new T.Color();
   for(let j=0;j<R;j++){const[a,y]=row(j),[b,v]=row(j+1),A=[-a,y],B=[a,y],C=[b,v],D=[-b,v];for(const q of end?[A,B,C,A,C,D]:[A,C,B,A,D,C]){P.push(q[0],q[1],z);Nn.push(0,0,dir)}}}
  const solid={p:[],n:[],c:[]},glass={p:[],n:[],c:[]};
  for(let i=0;i<P.length;i+=9){const m=j=>(P[i+j]+P[i+j+3]+P[i+j+6])/3,col=paint(m(0),m(1),m(2)),o=col==='#10222e'?glass:solid;c.set(col);for(let j=0;j<9;j++){o.p.push(P[i+j]);o.n.push(Nn[i+j])}for(let j=0;j<3;j++)o.c.push(c.r,c.g,c.b)}
- const g=new T.BufferGeometry(),f=k=>new T.Float32BufferAttribute(solid[k].concat(glass[k]),3);
+ const g=new T.BufferGeometry(),f=(k)=>new T.Float32BufferAttribute(solid[k].concat(glass[k]),3);
  g.setAttribute('position',f('p'));g.setAttribute('normal',f('n'));g.setAttribute('color',f('c'));g.addGroup(0,solid.p.length/3,0);g.addGroup(solid.p.length/3,glass.p.length/3,1);
  const o=new T.Mesh(g,[new T.MeshStandardMaterial({vertexColors:true,roughness:.4,side:T.DoubleSide}),new T.MeshStandardMaterial({color:'#bfe6f5',roughness:.1,transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide})]);o.castShadow=true;p.add(o);return o}
 const bus=group(S),body=group(bus),cab=group(bus);
@@ -297,7 +297,7 @@ wh.onpointerup=wh.onpointercancel=()=>drag=null;
 for(const[id,k]of[['gas','ArrowUp'],['brake','ArrowDown']]){const b=$(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[k]=true};b.onpointerup=b.onpointercancel=()=>keys[k]=false}
 $('land').onclick=async()=>{$('rot').style.display='none';try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){say('Turn your phone sideways')}};
 const cam=()=>{view=(view+1)%3;yaw=tilt=0};
-$('ok').onclick=()=> $('challan').style.display='none';
+$('ok').onclick=()=>$('challan').style.display='none';
 $('cam').onclick=cam;$('horn').onclick=horn;$('again').onclick=reset;
 $('gear').onclick=()=>{if(Math.abs(v)>1)return say('Stop before changing gear');rev=!rev;shift();$('gear').textContent='Gear '+(rev?'R':'D')};
 onkeydown=e=>{keys[e.key]=true;if(e.key.startsWith('Arrow'))e.preventDefault();if(!e.repeat){if(e.key==='c')cam();if(e.key==='h')horn()}};
